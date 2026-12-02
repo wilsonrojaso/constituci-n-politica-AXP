@@ -1,91 +1,505 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8">
+<html lang="es">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Constitución Política de Colombia · Cyberpunk</title>
+<meta name="theme-color" content="#080b14">
+<title>Constitución Política de Colombia · Neón Dorado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#08001a;--panel:rgba(13,2,33,.78);--tx:#eceaff;--cy:#00f0ff;--mg:#ff2bd6;--ye:#f5f500;--vi:#9d5cff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#08001a}}
-:root[data-theme="dark"]{--bg:#08001a}
-*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--tx);font:500 18px/1.5 Rajdhani,"Segoe UI",Arial,sans-serif;overflow-x:hidden}
-.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(#08001a 0,#1a0538 60%,#3a0a55 100%)}
-.grid{position:absolute;left:-50%;right:-50%;bottom:0;height:55%;transform:perspective(380px) rotateX(62deg);transform-origin:bottom;background:linear-gradient(var(--mg) 1px,transparent 1px) 0 0/100% 60px,linear-gradient(90deg,var(--cy) 1px,transparent 1px) 0 0/60px 100%;opacity:.45;animation:run 2.2s linear infinite}
-@keyframes run{to{background-position:0 60px,0 0}}
-.orb{position:absolute;border-radius:50%;filter:blur(40px);opacity:.35;animation:float 14s ease-in-out infinite alternate}
-.o1{width:380px;height:380px;background:var(--mg);top:5%;right:8%}.o2{width:440px;height:440px;background:var(--cy);bottom:10%;left:-5%;animation-duration:18s}
-@keyframes float{to{transform:translate(-90px,70px) scale(1.15)}}
-.scan{position:absolute;left:0;right:0;height:3px;background:var(--cy);box-shadow:0 0 18px var(--cy);opacity:.5;animation:scan 7s linear infinite}
-@keyframes scan{from{top:-3px}to{top:100%}}
-header{padding:22px clamp(16px,4vw,48px) 6px}
-h1,h2{font-family:Orbitron,"Courier New",monospace;margin:0;font-weight:800}
-h1{font-size:clamp(20px,3.4vw,34px);color:var(--cy);text-shadow:0 0 8px var(--cy),0 0 26px var(--cy);animation:flick 5s infinite}
-header p{margin:4px 0 0;color:var(--mg);text-shadow:0 0 10px var(--mg)}
-@keyframes flick{0%,92%,96%,100%{opacity:1}94%{opacity:.55}98%{opacity:.8}}
+:root{
+  --bg:#080b14;
+  --tx:#e8ebf4; --mut:#a9b2c9;
+  --gold:#e9c46a; --gold-l:#fff1c1; --gold-d:#9c6f1d;
+  --c1:143,233,230;   /* cian metálico suave */
+  --c2:240,165,220;   /* rosa orquídea */
+  --c3:241,213,138;   /* champán dorado */
+  --c4:185,166,255;   /* lavanda */
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:12px}
+body{
+  margin:0;min-height:100vh;background:var(--bg);color:var(--tx);
+  font:500 18px/1.55 Rajdhani,"Segoe UI",Arial,sans-serif;overflow-x:hidden;
+  padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0);
+}
+/* ---------- Fondo ---------- */
+.bg{position:fixed;inset:0;z-index:-3;
+  background:
+    radial-gradient(60% 50% at 82% 8%,rgba(240,165,220,.13),transparent 70%),
+    radial-gradient(55% 55% at 8% 92%,rgba(143,233,230,.12),transparent 70%),
+    linear-gradient(180deg,#070910 0%,#0e1222 60%,#1b1329 100%)}
+.bg::after{content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.014) 0 1px,transparent 1px 4px);
+  mix-blend-mode:screen}
+#waves{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.cursor{position:fixed;left:0;top:0;width:440px;height:440px;margin:-220px 0 0 -220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(233,196,106,.10),transparent 65%);
+  pointer-events:none;z-index:-1;transform:translate(-999px,-999px)}
+.progress{position:fixed;left:0;top:0;height:3px;width:0;z-index:50;
+  background:linear-gradient(90deg,var(--gold-d),var(--gold),var(--gold-l));
+  box-shadow:0 0 10px rgba(233,196,106,.7);transition:width .5s ease}
+
+/* ---------- Texto metálico ---------- */
+h1,h2,h3{font-family:Orbitron,"Courier New",monospace;margin:0;font-weight:800}
+.gold{
+  background:linear-gradient(100deg,#8a5d12 0%,#f6dd8f 18%,#fff6d6 28%,#e9c46a 40%,#a97a1f 52%,#f3d98b 66%,#fff1c1 76%,#c9953a 100%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 8px rgba(233,196,106,.35));animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:-220% 0}}
+.metal{
+  background:linear-gradient(180deg,#fff 0%,rgb(var(--a)) 48%,rgba(var(--a),.6) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 6px rgba(var(--a),.4))}
+
+/* ---------- Cabecera ---------- */
+header{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:flex-end;
+  padding:22px clamp(16px,4vw,48px) 6px}
+h1{font-size:clamp(20px,3.3vw,34px);letter-spacing:.5px}
+header p{margin:4px 0 0;color:var(--mut);letter-spacing:.12em;text-transform:uppercase;font-size:.85em}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tools #vis{color:var(--mut);font-size:.9em;margin:0 4px}
+.chip{
+  font:600 14px Orbitron,monospace;letter-spacing:.04em;color:var(--gold-l);cursor:pointer;
+  padding:8px 14px;border-radius:999px;border:1px solid rgba(233,196,106,.45);
+  background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.02));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.15);transition:.2s}
+.chip:hover{box-shadow:0 0 14px rgba(233,196,106,.35),inset 0 1px 0 rgba(255,255,255,.2)}
+.chip[aria-pressed=true]{background:linear-gradient(180deg,rgba(233,196,106,.38),rgba(156,111,29,.25));
+  border-color:var(--gold);box-shadow:0 0 14px rgba(233,196,106,.4)}
+:is(.chip,nav button,.pn button,.go,input):focus-visible{outline:2px solid var(--gold-l);outline-offset:2px}
+
+/* ---------- Paneles metálicos ---------- */
+.panel{--a:var(--c3);position:relative;border-radius:14px;
+  background:linear-gradient(145deg,rgba(40,46,64,.78),rgba(13,16,27,.88));
+  box-shadow:0 0 20px rgba(var(--a),.13),0 12px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.09);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.panel::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(135deg,rgba(var(--a),.95),rgba(255,255,255,.28) 35%,rgba(var(--a),.2) 62%,rgba(var(--a),.85));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude}
+
+/* ---------- Layout ---------- */
 .app{display:grid;grid-template-columns:300px 1fr;gap:22px;padding:14px clamp(16px,4vw,48px) 40px}
-nav{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto;background:var(--panel);border:1px solid var(--vi);box-shadow:0 0 18px rgba(157,92,255,.5);padding:10px}
-nav input{width:100%;background:#0d0221;border:1px solid var(--cy);color:var(--tx);font:inherit;padding:8px 10px;margin-bottom:8px}
-nav input:focus-visible,nav button:focus-visible,.pn button:focus-visible{outline:2px solid var(--ye);outline-offset:2px}
-nav button{display:block;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;color:var(--tx);font:inherit;padding:7px 10px;cursor:pointer}
-nav button:hover{color:var(--cy)}nav button[aria-current=true]{border-color:var(--mg);color:var(--mg);background:rgba(255,43,214,.1);text-shadow:0 0 8px var(--mg)}
+nav{--a:var(--c4);position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto;padding:10px}
+nav input{width:100%;background:rgba(6,8,14,.7);border:1px solid rgba(var(--c1),.5);border-radius:10px;
+  color:var(--tx);font:inherit;padding:8px 12px}
+#cnt{font-size:.8em;color:var(--mut);min-height:1.4em;margin:4px 2px 6px}
+#tg{display:none;width:100%;margin-bottom:8px}
+#list{display:block}
+nav .it{display:flex;gap:8px;align-items:baseline;width:100%;text-align:left;background:none;border:0;
+  border-left:3px solid transparent;border-radius:0 8px 8px 0;color:var(--tx);font:inherit;padding:6px 10px;cursor:pointer;transition:.2s}
+nav .it:hover{color:rgb(var(--c1));background:rgba(var(--c1),.07)}
+nav .it[aria-current=true]{border-color:var(--gold);color:var(--gold-l);
+  background:linear-gradient(90deg,rgba(233,196,106,.18),transparent);text-shadow:0 0 8px rgba(233,196,106,.5)}
+nav .n{color:var(--mut);min-width:1.6em;font-size:.85em}
+nav .v{margin-left:auto;color:rgb(var(--c1));font-size:.8em;opacity:.9}
+mark{background:rgba(233,196,106,.28);color:var(--gold-l);border-radius:3px;padding:0 2px}
+.none{padding:10px;color:var(--mut)}
 main{min-width:0}
-.top{position:relative;padding:6px 70px 14px 0}
-h2{font-size:clamp(22px,3.2vw,36px);color:var(--mg);text-shadow:0 0 8px var(--mg),0 0 28px var(--mg)}
-.sp{position:absolute;right:6px;top:0;font-size:30px;color:var(--ye);text-shadow:0 0 12px var(--ye);animation:tw 1.2s ease-in-out infinite alternate}
-.sp+.sp{right:40px;top:26px;font-size:18px;color:var(--cy);text-shadow:0 0 12px var(--cy);animation-delay:.5s}
-@keyframes tw{from{transform:scale(.6) rotate(0);opacity:.4}to{transform:scale(1.25) rotate(90deg);opacity:1}}
-.intro,.card{background:var(--panel);border:1px solid var(--cy);box-shadow:0 0 16px rgba(0,240,255,.35);padding:14px 18px;margin:0 0 16px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card h3{margin:0 0 6px;font:800 17px Orbitron,"Courier New",monospace}
-.card:nth-child(4n+1){border-color:var(--cy)}.card:nth-child(4n+1) h3{color:var(--cy)}
-.card:nth-child(4n+2){border-color:var(--mg);box-shadow:0 0 16px rgba(255,43,214,.35)}.card:nth-child(4n+2) h3{color:var(--mg)}
-.card:nth-child(4n+3){border-color:var(--ye);box-shadow:0 0 16px rgba(245,245,0,.3)}.card:nth-child(4n+3) h3{color:var(--ye)}
-.card:nth-child(4n){border-color:var(--vi);box-shadow:0 0 16px rgba(157,92,255,.4)}.card:nth-child(4n) h3{color:var(--vi)}
-.card p{margin:0;white-space:pre-line}
-.pn{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px}
-.pn button{background:#0d0221;border:1px solid var(--cy);color:var(--cy);font:700 15px Orbitron,monospace;padding:10px 16px;cursor:pointer;box-shadow:0 0 12px rgba(0,240,255,.4)}
-.pn button:disabled{opacity:.3;cursor:default}.pn span{color:var(--vi)}
-@media (max-width:820px){.app{grid-template-columns:1fr}nav{position:static;max-height:230px}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
-</style></head><body>
-<div class="bg"><div class="orb o1"></div><div class="orb o2"></div><div class="grid"></div><div class="scan"></div></div>
-<header><h1>CONSTITUCIÓN POLÍTICA DE COLOMBIA</h1><p>Fundamentación jurídica · CENOP</p></header>
-<div class="app"><nav aria-label="Temas"><input id="q" type="search" placeholder="Buscar tema o palabra" aria-label="Buscar"><div id="list"></div></nav>
-<main><div class="top"><h2 id="t" tabindex="-1"></h2><span class="sp" aria-hidden="true">✦</span><span class="sp" aria-hidden="true">✦</span></div><div id="c"></div>
-<div class="pn"><button id="pv">Anterior</button><span id="pg"></span><button id="nx">Siguiente</button></div></main></div>
+.top{position:relative;padding:6px 70px 14px 0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+h2{--a:var(--c2);font-size:clamp(22px,3.1vw,36px);outline:none}
+.art{font:600 13px Orbitron,monospace;color:var(--gold-l);padding:4px 10px;border-radius:999px;
+  border:1px solid rgba(233,196,106,.45);background:rgba(233,196,106,.1)}
+.sp{position:absolute;right:6px;top:0;font-size:28px;color:var(--gold);text-shadow:0 0 12px rgba(233,196,106,.8);
+  animation:tw 1.6s ease-in-out infinite alternate}
+.sp+.sp{right:38px;top:24px;font-size:16px;color:rgb(var(--c1));text-shadow:0 0 12px rgba(var(--c1),.8);animation-delay:.6s}
+@keyframes tw{from{transform:scale(.6) rotate(0);opacity:.4}to{transform:scale(1.2) rotate(90deg);opacity:1}}
+.intro{--a:var(--c1);padding:14px 18px;margin:0 0 16px;animation:up .5s both}
+.hint{margin:0 0 12px;color:var(--gold-l);font-size:.9em;opacity:.9}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{padding:14px 18px;transition:transform .2s ease,box-shadow .3s;
+  transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  animation:up .55s backwards;animation-delay:calc(var(--i,0)*55ms);overflow:hidden}
+.card:nth-child(4n+1){--a:var(--c1)}.card:nth-child(4n+2){--a:var(--c2)}
+.card:nth-child(4n+3){--a:var(--c3)}.card:nth-child(4n){--a:var(--c4)}
+.card:hover{box-shadow:0 0 28px rgba(var(--a),.3),0 14px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;
+  background:radial-gradient(240px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.11),transparent 60%)}
+.card:hover::after{opacity:1}
+.card h3{font-size:16px;margin:0 0 6px}
+.card p{margin:0;white-space:pre-line;color:var(--tx)}
+.go{margin-top:10px;background:none;border:1px solid rgba(var(--a),.55);color:rgb(var(--a));border-radius:999px;
+  font:600 12px Orbitron,monospace;padding:5px 12px;cursor:pointer;transition:.2s}
+.go:hover{background:rgba(var(--a),.15);box-shadow:0 0 12px rgba(var(--a),.35)}
+@keyframes up{from{opacity:0;translate:0 14px}}
+/* Modo repaso */
+.study .card p{filter:blur(8px);cursor:pointer;user-select:none;transition:filter .3s}
+.study .card.rev p{filter:none;user-select:text}
+.study .card{cursor:pointer}
+/* Navegación inferior */
+.pn{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px}
+.pn button{font:700 14px Orbitron,monospace;color:var(--gold-l);cursor:pointer;padding:10px 18px;border-radius:12px;
+  border:1px solid rgba(233,196,106,.5);background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.02));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.15);transition:.2s}
+.pn button:hover:not(:disabled){box-shadow:0 0 16px rgba(233,196,106,.4)}
+.pn button:disabled{opacity:.3;cursor:default}
+.pn span{color:var(--mut)}
+.keys{margin-top:18px;color:var(--mut);font-size:.8em;text-align:center}
+kbd{border:1px solid rgba(233,196,106,.4);border-radius:5px;padding:0 6px;color:var(--gold-l)}
+
+@media (max-width:820px){
+  .app{grid-template-columns:1fr}
+  nav{position:static;max-height:none}
+  #tg{display:block}
+  #list{display:none;max-height:260px;overflow:auto}
+  nav.open #list{display:block}
+  .keys{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<canvas id="waves" aria-hidden="true"></canvas>
+<div class="cursor" id="cur" aria-hidden="true"></div>
+<div class="progress" id="bar"></div>
+
+<header>
+  <div>
+    <h1 class="gold">CONSTITUCIÓN POLÍTICA DE COLOMBIA</h1>
+    <p>Fundamentación jurídica · CENOP</p>
+  </div>
+  <div class="tools">
+    <button class="chip" id="bw" aria-pressed="true" title="Activar o desactivar las ondas">Ondas</button>
+    <button class="chip" id="bs" aria-pressed="false" title="Oculta las respuestas para repasar">Repaso</button>
+    <span id="vis" aria-live="polite"></span>
+    <button class="chip" id="br" title="Reiniciar temas vistos" aria-label="Reiniciar progreso">↺</button>
+  </div>
+</header>
+
+<div class="app">
+  <nav class="panel" id="nav" aria-label="Temas">
+    <button class="chip" id="tg" aria-expanded="false">☰ Temas</button>
+    <input id="q" type="search" placeholder="Buscar tema o palabra  ( / )" aria-label="Buscar" autocomplete="off">
+    <div id="cnt" aria-live="polite"></div>
+    <div id="list"></div>
+  </nav>
+  <main id="main">
+    <div class="top"><h2 id="t" class="metal" tabindex="-1"></h2><span class="art" id="art" hidden></span>
+      <span class="sp" aria-hidden="true">✦</span><span class="sp" aria-hidden="true">✦</span></div>
+    <div id="c"></div>
+    <div class="pn"><button id="pv">‹ Anterior</button><span id="pg"></span><button id="nx">Siguiente ›</button></div>
+    <div class="keys"><kbd>←</kbd> <kbd>→</kbd> navegar · <kbd>/</kbd> buscar · <kbd>Esc</kbd> limpiar</div>
+  </main>
+</div>
+
 <script>
+/* ===== DATOS: [título, introducción, tarjetas[[título, texto, enlace?]], referencia] ===== */
 const D=[
-["Introducción","Contenido del curso: principios, derechos, garantías y deberes del Estado; división de la Constitución Política (parte dogmática y orgánica); origen, clases y fines del Estado; organismos de control, mecanismos de participación ciudadana y acciones constitucionales.",[]],
-["Estructura: dogmática","La Constitución está dividida en dos partes. DOGMÁTICA: establece los principios básicos que orientan la vida del Estado y los derechos de las personas, los derechos y libertades garantizados por el Estado y las limitaciones a su ejercicio (garantías individuales). Va del artículo 1 al 112: Preámbulo, principios, derechos.",[["Principios fundamentales","Artículos 1 al 10"],["Deberes","Artículo 95"],["Derechos fundamentales","Artículos 11 al 41"],["Derechos sociales, económicos y políticos","Artículos 42 al 82"]]],
-["Estructura: orgánica","ORGÁNICA: define al Estado, su sistema de gobierno, división territorial, población, nacionalidad, ciudadanía y la distribución de órganos o ramas. Va del artículo 113 al 373.",[["Organización de poder","› Rama Legislativa\n› Rama Ejecutiva\n› Rama Judicial"],["Organización de control","› Procuraduría General de la Nación\n› Contraloría General de la República\n› Auditoría General de la República"],["Organización electoral","› Consejo Nacional Electoral\n› Registraduría Nacional del Estado Civil"],["Organización territorial","› Departamentos\n› Distritos\n› Municipios"]]],
-["Artículo 1","Colombia es un Estado social de derecho, organizado en forma de República unitaria, descentralizada, con autonomía de sus entidades territoriales, democrática, participativa y pluralista, fundada en el respeto de la dignidad humana, en el trabajo y la solidaridad de las personas que la integran y en la prevalencia del interés general.",[["Estado social de derecho","Asegurar a los colombianos unas condiciones materiales mínimas de existencia."],["República unitaria","Las leyes y decisiones aplican a todo el territorio."],["Descentralizada con autonomía","Municipios, departamentos y territorios indígenas."],["Pluralista","Admite y promueve la diversidad (raza, religión, conciencia, pensamiento y expresión)."],["Democrática y participativa","Los ciudadanos participan en las decisiones del Estado (marchar, tutela, revocación del mandato, etc.)."]]],
-["Artículo 2","Son fines esenciales del Estado: servir a la comunidad, promover la prosperidad general y garantizar la efectividad de los principios, derechos y deberes consagrados en la Constitución; facilitar la participación de todos en las decisiones que los afectan; defender la independencia nacional, mantener la integridad territorial y asegurar la convivencia pacífica y la vigencia de un orden justo. Las autoridades están instituidas para proteger a todas las personas residentes en Colombia en su vida, honra, bienes, creencias y demás derechos y libertades.",[["Servir a la comunidad","Proveer salud, vivienda, trabajo, educación, etc."],["Promover la prosperidad general","Desarrollo y crecimiento del capital del Estado."],["Garantizar la efectividad de los principios","Derechos consagrados en la Constitución (organismos de control y de justicia)."]]],
-["Estructura del Estado","El Estado es el poder político asentado en un territorio que busca, bajo leyes y derechos, el bienestar de la sociedad. Colombia es un Estado Social de Derecho con soberanía en todo el territorio y autoridad para manejar todas las instituciones dentro de él. Se divide en las siguientes ramas del poder público:",[["Rama Ejecutiva",""],["Rama Legislativa",""],["Rama Judicial",""],["Órganos autónomos independientes",""]]],
-["Rama Ejecutiva","Ejecuta, en forma coordinada, las actividades administrativas al servicio de los intereses generales para cumplir los fines esenciales del Estado. La representa el Presidente de la República: símbolo de la unidad nacional, Jefe de Estado, Jefe de Gobierno y suprema autoridad administrativa. El Gobierno Nacional lo forman el Presidente, los ministros y los directores de departamentos administrativos. Tiene 3 órdenes: nacional, departamental y municipal.",[["Departamento Administrativo de la Presidencia",""],["Departamento Nacional de Planeación – DNP",""],["Departamento Administrativo de la Función Pública",""],["Departamento Administrativo para la Prosperidad Social",""],["Dirección Nacional de Inteligencia",""],["Departamento Administrativo Nacional de Estadística – DANE",""]]],
-["Rama Legislativa","Le corresponde formular las leyes, ejercer control sobre el Gobierno y reformar la Constitución. La representa una corporación pública de elección popular: el Congreso de la República.",[["Senado de la República",""],["Cámara de Representantes",""]]],
-["Rama Judicial","Administra justicia, soluciona conflictos y controversias entre los ciudadanos y entre éstos y el Estado, y decide cuestiones jurídicas controvertidas mediante pronunciamientos con fuerza de verdad definitiva.",[["Corte Constitucional",""],["Corte Suprema de Justicia",""],["Tribunales Superiores","De Distrito Judicial"],["Juzgados del Circuito","Civiles, laborales, penales y promiscuos"],["Juzgados Municipales","Civiles, penales promiscuos, de pequeñas causas"],["Ejecución de Penas","Y de Medidas de Seguridad"],["Juzgados especializados","De Familia, penales para adolescentes y promiscuos"],["Consejo de Estado","Tribunales y Juzgados Administrativos"],["Jurisdicciones especiales","Jueces de Paz, comunidades indígenas, Comisión Disciplinaria Judicial, Consejo Superior de la Judicatura, Fiscalía General de la Nación"]]],
-["Órganos autónomos","Entidades con régimen especial y autonomía propia, prevista directamente por la Constitución Política o la ley, dada la especialidad de sus funciones.",[["Banco de la República",""],["Comisión Nacional del Servicio Civil",""],["Corporaciones Autónomas Regionales",""],["Entes Universitarios Autónomos",""],["Autoridad Nacional de Televisión",""]]],
-["El territorio","Elementos del Estado colombiano: el territorio.",[["Espacio continental","El suelo donde habitamos todos los colombianos. El suelo puede ser propiedad de particulares, pero el subsuelo y sus recursos son propiedad del Estado."],["Espacio marítimo","Conformado por el mar territorial: océanos Pacífico y Atlántico, y el mar Caribe."],["Espacio aéreo","La atmósfera que cubre el territorio y la órbita geoestacionaria: curva circular sobre la línea del Ecuador que se mueve en la misma dirección de la Tierra."]]],
-["La población","Componente humano del territorio colombiano. Consta de elementos como la historia, el territorio, los símbolos patrios, la música y danza, el idioma, la religión, la arquitectura y la gastronomía.",[["Política","Base para saber la cantidad de electores y elegidos en una legislación electoral."],["Económica","Determina cuántas personas poseen trabajo estable y los efectos en la producción."],["Social","Es importante conocer con precisión la cantidad de personas asentadas en el territorio."],["Nacionalidad","Haber nacido en Colombia."],["Ciudadanía","Capacidad para elegir y ser elegido; se adquiere con la mayoría de edad, 18 años."]]],
-["País, nación y Estado","Tres conceptos que no son lo mismo.",[["País","Es el territorio físico, el marco geográfico delimitado por las fronteras con otros países."],["Nación","Grupo humano que tiene unas características comunes, sociales, culturales e idiomáticas."],["Estado","Órgano de gobierno de la nación."]]],
-["Organización electoral","",[["Registraduría Nacional del Estado Civil","Dirigir y organizar las elecciones, adoptar las políticas de registro civil, tener a su cargo la identificación de todos los colombianos y proteger el ejercicio del sufragio."],["Consejo Nacional Electoral","Regular, inspeccionar, vigilar y controlar toda la actividad electoral de las agrupaciones políticas y sus candidatos."]]],
-["Órganos de control","Organismos a los que la Constitución confía las funciones de control disciplinario, defensa del pueblo y control fiscal. Ministerio Público:",[["Procuraduría General de la Nación","Iniciar, adelantar y fallar las investigaciones por faltas disciplinarias contra servidores públicos y particulares que ejercen funciones públicas o manejan dineros del Estado."],["Defensoría del Pueblo","Orientar e instruir a los habitantes del territorio nacional sobre el ejercicio y defensa de sus derechos ante las autoridades competentes."],["Personerías Distritales y Municipales","Defensa, protección y promoción de los Derechos Humanos en su jurisdicción y control disciplinario en el municipio."],["Contraloría General de la República","Procurar el buen uso de los recursos y bienes públicos."]]],
-["Participación ciudadana","Herramientas que permiten e incentivan la participación de los colombianos en las decisiones colectivas de la nación.",[["Voto (clases)",""],["Referendo",""],["Consulta popular",""],["Plebiscito",""],["Cabildo abierto",""],["Revocatoria del mandato",""]]],
-["El voto","Mecanismo a través del cual el pueblo ejerce el derecho a elegir. Hay tres categorías: válidos, nulos y en blanco.",[["Voto válido","Sus marcas definen claramente la intención de voto por un partido o movimiento político."],["Voto nulo","No permite determinar de manera clara la intención del sufragante."],["Voto en blanco","Alternativa de sufragio en la que no se escoge ninguna de las candidaturas disponibles."]]],
-["Referendo y consulta","",[["Referendo","Convocatoria al pueblo para que apruebe o rechace un proyecto de norma jurídica, o derogue o no una norma vigente. Puede ser nacional, regional, departamental, distrital, municipal o local; constitucional o legal."],["Consulta popular","Mecanismo donde el Presidente, los Gobernadores y Alcaldes someten a consideración del pueblo una pregunta de carácter general sobre un asunto, para que se pronuncie formalmente."]]],
-["Plebiscito, cabildo y revocatoria","",[["Plebiscito","Pronunciamiento del pueblo convocado por el Presidente de la República, mediante el cual apoya o rechaza una determinada decisión del Ejecutivo."],["Cabildo abierto","Reunión pública de los concejos distritales, municipales o juntas administradoras locales, en la cual los habitantes participan directamente para discutir asuntos de interés para la comunidad."],["Revocatoria del mandato","Derecho político por el cual los ciudadanos pueden dar por terminado el mandato conferido a un mandatario de elección popular."]]],
-["Acciones constitucionales","Su finalidad es la protección de los derechos constitucionales de las personas cuando resulten amenazados o vulnerados por la acción u omisión de las autoridades públicas o de los particulares.",[["Acción de tutela","Reclamar ante los jueces, en todo momento y lugar, la protección inmediata de los derechos fundamentales vulnerados o amenazados por cualquier autoridad pública."],["Derecho de petición","Toda persona puede presentar peticiones respetuosas a las autoridades por motivos de interés general o particular y obtener pronta resolución."],["Habeas corpus","Quien esté privado de su libertad y crea estarlo ilegalmente puede invocarlo ante cualquier autoridad judicial, en todo tiempo; se resuelve en 36 horas."]]],
-["Más acciones","",[["Habeas data","Derecho a la intimidad y al buen nombre, y a conocer, actualizar y rectificar la información recogida en bancos de datos y archivos públicos y privados."],["Acción de cumplimiento","Acudir ante la autoridad judicial para hacer efectivo el cumplimiento de una ley o un acto administrativo."],["Acción popular","Protege derechos e intereses colectivos (patrimonio, espacio, seguridad y salubridad públicos, moral administrativa, ambiente, libre competencia). Es de carácter preventivo."],["Acción de grupo","Originada en daños ocasionados a un número plural de personas. Es de carácter indemnizatorio."]]]
+["Introducción","Contenido del curso: principios, derechos, garantías y deberes del Estado; división de la Constitución Política (parte dogmática y orgánica); origen, clases y fines del Estado; organismos de control, mecanismos de participación ciudadana y acciones constitucionales.",[],""],
+["Estructura: dogmática","La Constitución está dividida en dos partes. DOGMÁTICA: establece los principios básicos que orientan la vida del Estado y los derechos de las personas, los derechos y libertades garantizados por el Estado y las limitaciones a su ejercicio (garantías individuales). Va del artículo 1 al 112: Preámbulo, principios, derechos.",[
+ ["Principios fundamentales","Artículos 1 al 10"],
+ ["Derechos fundamentales","Artículos 11 al 41"],
+ ["Derechos sociales, económicos y culturales","Artículos 42 al 77"],
+ ["Derechos colectivos y del ambiente","Artículos 78 al 82"],
+ ["Protección y aplicación de los derechos","Artículos 83 al 94 (tutela, acciones populares y de grupo).","Acciones constitucionales"],
+ ["Deberes","Artículo 95"],
+ ["Habitantes y territorio","Artículos 96 al 102 (nacionalidad, ciudadanía, extranjeros y territorio).","La población"],
+ ["Participación democrática y partidos","Artículos 103 al 112","Participación ciudadana"]
+],"Arts. 1-112"],
+["Estructura: orgánica","ORGÁNICA: define al Estado, su sistema de gobierno, división territorial, población, nacionalidad, ciudadanía y la distribución de órganos o ramas. Va del artículo 113 al 380.",[
+ ["Organización de poder","› Rama Legislativa\n› Rama Ejecutiva\n› Rama Judicial","Estructura del Estado"],
+ ["Organización de control","› Procuraduría General de la Nación\n› Contraloría General de la República\n› Auditoría General de la República","Órganos de control"],
+ ["Organización electoral","› Consejo Nacional Electoral\n› Registraduría Nacional del Estado Civil","Organización electoral"],
+ ["Organización territorial","› Departamentos\n› Distritos\n› Municipios"]
+],"Arts. 113-380"],
+["Artículo 1","Colombia es un Estado social de derecho, organizado en forma de República unitaria, descentralizada, con autonomía de sus entidades territoriales, democrática, participativa y pluralista, fundada en el respeto de la dignidad humana, en el trabajo y la solidaridad de las personas que la integran y en la prevalencia del interés general.",[
+ ["Estado social de derecho","Asegurar a los colombianos unas condiciones materiales mínimas de existencia."],
+ ["República unitaria","Las leyes y decisiones aplican a todo el territorio."],
+ ["Descentralizada con autonomía","Municipios, departamentos y territorios indígenas."],
+ ["Pluralista","Admite y promueve la diversidad (raza, religión, conciencia, pensamiento y expresión)."],
+ ["Democrática y participativa","Los ciudadanos participan en las decisiones del Estado (marchar, tutela, revocatoria del mandato, etc.).","Participación ciudadana"]
+],"Art. 1"],
+["Artículo 2","Son fines esenciales del Estado: servir a la comunidad, promover la prosperidad general y garantizar la efectividad de los principios, derechos y deberes consagrados en la Constitución; facilitar la participación de todos en las decisiones que los afectan; defender la independencia nacional, mantener la integridad territorial y asegurar la convivencia pacífica y la vigencia de un orden justo. Las autoridades están instituidas para proteger a todas las personas residentes en Colombia en su vida, honra, bienes, creencias y demás derechos y libertades.",[
+ ["Servir a la comunidad","Proveer salud, vivienda, trabajo, educación, etc."],
+ ["Promover la prosperidad general","Desarrollo y crecimiento del capital del Estado."],
+ ["Garantizar la efectividad de los principios","Derechos consagrados en la Constitución (organismos de control y de justicia).","Órganos de control"]
+],"Art. 2"],
+["Estructura del Estado","El Estado es el poder político asentado en un territorio que busca, bajo leyes y derechos, el bienestar de la sociedad. Colombia es un Estado Social de Derecho con soberanía en todo el territorio y autoridad para manejar todas las instituciones dentro de él. Se divide en las siguientes ramas del poder público:",[
+ ["Rama Ejecutiva","Administra y ejecuta; la encabeza el Presidente de la República.","Rama Ejecutiva"],
+ ["Rama Legislativa","Hace las leyes y controla al Gobierno: Congreso de la República.","Rama Legislativa"],
+ ["Rama Judicial","Administra justicia y resuelve controversias.","Rama Judicial"],
+ ["Órganos autónomos independientes","Régimen especial y autonomía propia.","Órganos autónomos"]
+],"Art. 113"],
+["Rama Ejecutiva","Ejecuta, en forma coordinada, las actividades administrativas al servicio de los intereses generales para cumplir los fines esenciales del Estado. La representa el Presidente de la República: símbolo de la unidad nacional, Jefe de Estado, Jefe de Gobierno y suprema autoridad administrativa. El Gobierno Nacional lo forman el Presidente, los ministros y los directores de departamentos administrativos. Tiene 3 órdenes: nacional, departamental y municipal.",[
+ ["Departamento Administrativo de la Presidencia","Apoya al Presidente en la dirección y coordinación de la gestión del Gobierno."],
+ ["Departamento Nacional de Planeación – DNP","Orienta la planeación del desarrollo, incluido el Plan Nacional de Desarrollo."],
+ ["Departamento Administrativo de la Función Pública","Fortalece la gestión de las entidades y el talento de los servidores públicos."],
+ ["Departamento Administrativo para la Prosperidad Social","Formula políticas de inclusión social y superación de la pobreza."],
+ ["Dirección Nacional de Inteligencia","Coordina la inteligencia y contrainteligencia del Estado."],
+ ["Departamento Administrativo Nacional de Estadística – DANE","Produce las estadísticas oficiales del país, incluido el censo."]
+],"Arts. 115-131"],
+["Rama Legislativa","Le corresponde formular las leyes, ejercer control sobre el Gobierno y reformar la Constitución. La representa una corporación pública de elección popular: el Congreso de la República.",[
+ ["Senado de la República","Una de las dos cámaras del Congreso; elegida por circunscripción nacional."],
+ ["Cámara de Representantes","La otra cámara; representa a las circunscripciones territoriales y especiales."]
+],"Arts. 132-187"],
+["Rama Judicial","Administra justicia, soluciona conflictos y controversias entre los ciudadanos y entre éstos y el Estado, y decide cuestiones jurídicas controvertidas mediante pronunciamientos con fuerza de verdad definitiva.",[
+ ["Corte Constitucional","Guarda la integridad y supremacía de la Constitución."],
+ ["Corte Suprema de Justicia","Máximo tribunal de la jurisdicción ordinaria."],
+ ["Tribunales Superiores","De Distrito Judicial"],
+ ["Juzgados del Circuito","Civiles, laborales, penales y promiscuos"],
+ ["Juzgados Municipales","Civiles, penales promiscuos, de pequeñas causas"],
+ ["Ejecución de Penas","Y de Medidas de Seguridad"],
+ ["Juzgados especializados","De Familia, penales para adolescentes y promiscuos"],
+ ["Consejo de Estado","Máximo tribunal de lo contencioso administrativo; Tribunales y Juzgados Administrativos."],
+ ["Jurisdicciones especiales y otros órganos","Jueces de Paz, comunidades indígenas, Comisión Nacional de Disciplina Judicial, Consejo de Gobierno Judicial y Fiscalía General de la Nación."]
+],"Arts. 228-257"],
+["Órganos autónomos","Entidades con régimen especial y autonomía propia, prevista directamente por la Constitución Política o la ley, dada la especialidad de sus funciones.",[
+ ["Banco de la República","Banca central: emite la moneda y vela por conservar su poder adquisitivo."],
+ ["Comisión Nacional del Servicio Civil","Administra y vigila las carreras de los servidores públicos."],
+ ["Corporaciones Autónomas Regionales","Ejecutan la política ambiental en su jurisdicción."],
+ ["Entes Universitarios Autónomos","Autonomía académica, administrativa y financiera."],
+ ["Autoridad Nacional de Televisión","Liquidada en 2019 (Ley 1978); sus funciones pasaron a la CRC y a la ANE."]
+],""],
+["El territorio","Elementos del Estado colombiano: el territorio.",[
+ ["Espacio continental","El suelo donde habitamos todos los colombianos. El suelo puede ser propiedad de particulares, pero el subsuelo y sus recursos son propiedad del Estado."],
+ ["Espacio marítimo","Conformado por el mar territorial: océano Pacífico y océano Atlántico (mar Caribe)."],
+ ["Espacio aéreo","La atmósfera que cubre el territorio y la órbita geoestacionaria: curva circular sobre la línea del Ecuador que se mueve en la misma dirección de la Tierra."]
+],"Arts. 101-102"],
+["La población","Componente humano del territorio colombiano. Consta de elementos como la historia, el territorio, los símbolos patrios, la música y danza, el idioma, la religión, la arquitectura y la gastronomía.",[
+ ["Política","Base para saber la cantidad de electores y elegidos en una legislación electoral."],
+ ["Económica","Determina cuántas personas poseen trabajo estable y los efectos en la producción."],
+ ["Social","Es importante conocer con precisión la cantidad de personas asentadas en el territorio."],
+ ["Nacionalidad","Por nacimiento (nacidos en Colombia con padre o madre colombianos o domiciliados en el país) o por adopción."],
+ ["Ciudadanía","Capacidad para elegir y ser elegido; se adquiere con la mayoría de edad, 18 años."]
+],"Arts. 96-99"],
+["País, nación y Estado","Tres conceptos que no son lo mismo.",[
+ ["País","Es el territorio físico, el marco geográfico delimitado por las fronteras con otros países."],
+ ["Nación","Grupo humano que tiene unas características comunes, sociales, culturales e idiomáticas."],
+ ["Estado","Órgano de gobierno de la nación."]
+],""],
+["Organización electoral","",[
+ ["Registraduría Nacional del Estado Civil","Dirigir y organizar las elecciones, adoptar las políticas de registro civil, tener a su cargo la identificación de todos los colombianos y proteger el ejercicio del sufragio."],
+ ["Consejo Nacional Electoral","Regular, inspeccionar, vigilar y controlar toda la actividad electoral de las agrupaciones políticas y sus candidatos."]
+],"Arts. 258-266"],
+["Órganos de control","Organismos a los que la Constitución confía las funciones de control disciplinario, defensa del pueblo y control fiscal. Ministerio Público:",[
+ ["Procuraduría General de la Nación","Iniciar, adelantar y fallar las investigaciones por faltas disciplinarias contra servidores públicos y particulares que ejercen funciones públicas o manejan dineros del Estado."],
+ ["Defensoría del Pueblo","Orientar e instruir a los habitantes del territorio nacional sobre el ejercicio y defensa de sus derechos ante las autoridades competentes."],
+ ["Personerías Distritales y Municipales","Defensa, protección y promoción de los Derechos Humanos en su jurisdicción y control disciplinario en el municipio."],
+ ["Contraloría General de la República","Procurar el buen uso de los recursos y bienes públicos."]
+],"Arts. 267-284"],
+["Participación ciudadana","Herramientas que permiten e incentivan la participación de los colombianos en las decisiones colectivas de la nación.",[
+ ["Voto","Mecanismo para elegir a los gobernantes.","El voto"],
+ ["Referendo","Aprobar o rechazar normas jurídicas.","Referendo y consulta"],
+ ["Consulta popular","Pregunta general al pueblo sobre un asunto.","Referendo y consulta"],
+ ["Plebiscito","Respaldo o rechazo a una decisión del Ejecutivo.","Plebiscito, cabildo y revocatoria"],
+ ["Cabildo abierto","Reunión pública para discutir asuntos de la comunidad.","Plebiscito, cabildo y revocatoria"],
+ ["Revocatoria del mandato","Terminar el mandato de un elegido popularmente.","Plebiscito, cabildo y revocatoria"]
+],"Art. 103"],
+["El voto","Mecanismo a través del cual el pueblo ejerce el derecho a elegir. Hay tres categorías: válidos, nulos y en blanco.",[
+ ["Voto válido","Sus marcas definen claramente la intención de voto por un candidato, partido o movimiento político."],
+ ["Voto nulo","No permite determinar de manera clara la intención del sufragante."],
+ ["Voto en blanco","Alternativa de sufragio en la que no se escoge ninguna de las candidaturas disponibles (se cuenta como voto válido)."]
+],"Art. 258"],
+["Referendo y consulta","",[
+ ["Referendo","Convocatoria al pueblo para que apruebe o rechace un proyecto de norma jurídica, o derogue o no una norma vigente. Puede ser nacional, regional, departamental, distrital, municipal o local; constitucional o legal."],
+ ["Consulta popular","Mecanismo donde el Presidente, los Gobernadores y Alcaldes someten a consideración del pueblo una pregunta de carácter general sobre un asunto, para que se pronuncie formalmente."]
+],"Art. 103 · Ley 134/1994"],
+["Plebiscito, cabildo y revocatoria","",[
+ ["Plebiscito","Pronunciamiento del pueblo convocado por el Presidente de la República, mediante el cual apoya o rechaza una determinada decisión del Ejecutivo."],
+ ["Cabildo abierto","Reunión pública de los concejos distritales, municipales o juntas administradoras locales, en la cual los habitantes participan directamente para discutir asuntos de interés para la comunidad."],
+ ["Revocatoria del mandato","Derecho político por el cual los ciudadanos pueden dar por terminado el mandato conferido a un mandatario de elección popular."]
+],"Art. 103 · Ley 134/1994"],
+["Acciones constitucionales","Su finalidad es la protección de los derechos constitucionales de las personas cuando resulten amenazados o vulnerados por la acción u omisión de las autoridades públicas o de los particulares.",[
+ ["Acción de tutela","Reclamar ante los jueces, en todo momento y lugar, la protección inmediata de los derechos fundamentales vulnerados o amenazados por cualquier autoridad pública."],
+ ["Derecho de petición","Toda persona puede presentar peticiones respetuosas a las autoridades por motivos de interés general o particular y obtener pronta resolución."],
+ ["Habeas corpus","Quien esté privado de su libertad y crea estarlo ilegalmente puede invocarlo ante cualquier autoridad judicial, en todo tiempo; se resuelve en 36 horas."]
+],"Arts. 23, 30 y 86"],
+["Más acciones","",[
+ ["Habeas data","Derecho a la intimidad y al buen nombre, y a conocer, actualizar y rectificar la información recogida en bancos de datos y archivos públicos y privados."],
+ ["Acción de cumplimiento","Acudir ante la autoridad judicial para hacer efectivo el cumplimiento de una ley o un acto administrativo."],
+ ["Acción popular","Protege derechos e intereses colectivos (patrimonio, espacio, seguridad y salubridad públicos, moral administrativa, ambiente, libre competencia). Es de carácter preventivo."],
+ ["Acción de grupo","Originada en daños ocasionados a un número plural de personas. Es de carácter indemnizatorio."]
+],"Arts. 15, 87 y 88"]
 ];
-const $=id=>document.getElementById(id);let cur=0;
-const hs=()=>{const m=/^#tema-(\d+)$/.exec(location.hash);return m?Math.min(+m[1]-1,D.length-1):0};
-function list(){const f=$('q').value.toLowerCase(),l=$('list');l.innerHTML='';
- D.forEach((d,i)=>{if(f&&!JSON.stringify(d).toLowerCase().includes(f))return;const b=document.createElement('button');b.textContent=(i+1)+'. '+d[0];if(i===cur)b.setAttribute('aria-current','true');b.onclick=()=>go(i);l.appendChild(b)})}
-function show(){const d=D[cur];$('t').textContent=d[0];let h='';if(d[1])h+='<div class="intro">'+d[1]+'</div>';
- h+='<div class="cards">'+d[2].map(c=>'<div class="card"><h3>'+c[0]+'</h3>'+(c[1]?'<p>'+c[1]+'</p>':'')+'</div>').join('')+'</div>';
- $('c').innerHTML=h;$('pg').textContent=(cur+1)+' / '+D.length;$('pv').disabled=cur===0;$('nx').disabled=cur===D.length-1;list();document.title=d[0]+' · Constitución cyberpunk'}
-function go(i){cur=Math.max(0,Math.min(D.length-1,i));try{history.replaceState(null,'','#tema-'+(cur+1))}catch(e){location.hash='tema-'+(cur+1)}show();window.scrollTo({top:0})}
-$('pv').onclick=()=>go(cur-1);$('nx').onclick=()=>go(cur+1);$('q').oninput=list;
-addEventListener('keydown',e=>{if(e.target.id==='q')return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
-addEventListener('hashchange',()=>{cur=hs();show()});cur=hs();show();
-</script></body></html>
+
+/* ===== UTILIDADES ===== */
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const strip=s=>Array.from(s).map(c=>/[ñÑ]/.test(c)?c:c.normalize('NFD').replace(/[\u0300-\u036f]/g,'')).join('').toLowerCase();
+const IDX=D.map(d=>strip([d[0],d[1],d[3],...d[2].flat()].join(' ')));
+const ix=t=>D.findIndex(d=>d[0]===t);
+let cur=0,q='',study=false,seen=new Set(JSON.parse(store.get('cpc-vistos')||'[]').filter(n=>n>=0&&n<D.length));
+
+function hl(el,text){
+  if(!q){el.textContent=text;return el}
+  const n=strip(text);if(n.length!==text.length){el.textContent=text;return el}
+  let i=0,j;
+  while((j=n.indexOf(q,i))>-1){
+    if(j>i)el.append(text.slice(i,j));
+    const m=document.createElement('mark');m.textContent=text.slice(j,j+q.length);el.append(m);i=j+q.length;
+  }
+  el.append(text.slice(i));return el;
+}
+const mk=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+
+/* ===== LISTA / BÚSQUEDA ===== */
+function list(){
+  const l=$('list');l.replaceChildren();let n=0;
+  D.forEach((d,i)=>{
+    if(q&&!IDX[i].includes(q))return;n++;
+    const b=mk('button','it');
+    b.append(mk('span','n',String(i+1).padStart(2,'0')));
+    b.append(hl(mk('span'),d[0]));
+    if(seen.has(i)){b.append(mk('span','v','✓'))}
+    if(i===cur)b.setAttribute('aria-current','true');
+    b.onclick=()=>{go(i,true);$('nav').classList.remove('open');$('tg').setAttribute('aria-expanded','false')};
+    l.append(b);
+  });
+  if(!n)l.append(mk('div','none','Sin resultados para “'+$('q').value+'”.'));
+  $('cnt').textContent=q?n+(n===1?' resultado':' resultados'):'';
+  const a=l.querySelector('[aria-current]'),nv=$('nav');
+  if(a&&nv.scrollHeight>nv.clientHeight&&(a.offsetTop<nv.scrollTop||a.offsetTop>nv.scrollTop+nv.clientHeight-60))nv.scrollTop=a.offsetTop-90;
+}
+
+/* ===== CONTENIDO ===== */
+function card(c,i){
+  const a=mk('article','card panel');a.style.setProperty('--i',i);
+  a.append(hl(mk('h3','metal'),c[0]));
+  if(c[1])a.append(hl(mk('p'),c[1]));
+  if(c[2]&&ix(c[2])>-1){
+    const g=mk('button','go','Ir al tema ›');g.setAttribute('aria-label','Ir al tema '+c[2]);
+    g.onclick=e=>{e.stopPropagation();go(ix(c[2]),true)};a.append(g);
+  }
+  a.addEventListener('click',()=>{if(study)a.classList.toggle('rev')});
+  if(!reduce&&matchMedia('(hover:hover)').matches){
+    a.addEventListener('pointermove',e=>{
+      const r=a.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      a.style.setProperty('--mx',x*100+'%');a.style.setProperty('--my',y*100+'%');
+      a.style.setProperty('--ry',((x-.5)*6).toFixed(2)+'deg');a.style.setProperty('--rx',((.5-y)*6).toFixed(2)+'deg');
+    });
+    a.addEventListener('pointerleave',()=>{a.style.setProperty('--rx','0deg');a.style.setProperty('--ry','0deg')});
+  }
+  return a;
+}
+function show(focus){
+  const d=D[cur],c=$('c');c.replaceChildren();
+  hl($('t'),d[0]);$('t').replaceChildren(...$('t').childNodes);
+  const art=$('art');art.hidden=!d[3];art.textContent=d[3];
+  if(d[1]){const p=mk('div','intro panel');hl(p,d[1]);c.append(p)}
+  if(study&&d[2].length)c.append(mk('p','hint','Modo repaso: toca una tarjeta para revelar su respuesta.'));
+  const w=mk('div','cards');d[2].forEach((x,i)=>w.append(card(x,i)));c.append(w);
+  $('pg').textContent=(cur+1)+' / '+D.length;
+  $('pv').disabled=cur===0;$('nx').disabled=cur===D.length-1;
+  $('bar').style.width=((cur+1)/D.length*100)+'%';
+  seen.add(cur);store.set('cpc-vistos',JSON.stringify([...seen]));
+  $('vis').textContent='Vistos '+seen.size+'/'+D.length;
+  document.title=d[0]+' · Constitución de Colombia';
+  list();
+  if(focus)$('t').focus({preventScroll:true});
+}
+function go(i,focus){
+  cur=Math.max(0,Math.min(D.length-1,i));
+  try{history.replaceState(null,'','#tema-'+(cur+1))}catch(e){location.hash='tema-'+(cur+1)}
+  show(focus);scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+}
+const hs=()=>{const m=/^#tema-(\d+)$/.exec(location.hash);return m?Math.max(0,Math.min(+m[1]-1,D.length-1)):0};
+
+/* ===== EVENTOS ===== */
+$('pv').onclick=()=>go(cur-1,true);$('nx').onclick=()=>go(cur+1,true);
+$('q').addEventListener('input',e=>{q=strip(e.target.value.trim());show()});
+$('q').addEventListener('keydown',e=>{
+  if(e.key==='Escape'){e.target.value='';q='';show();e.target.blur()}
+  if(e.key==='Enter'){const f=D.findIndex((_,i)=>!q||IDX[i].includes(q));if(f>-1)go(f,true)}
+});
+addEventListener('keydown',e=>{
+  const tg=e.target,typing=/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)||tg.isContentEditable;
+  if(typing||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==='ArrowRight')go(cur+1);
+  else if(e.key==='ArrowLeft')go(cur-1);
+  else if(e.key==='/'){e.preventDefault();$('q').focus()}
+});
+addEventListener('hashchange',()=>{cur=hs();show()});
+$('tg').onclick=()=>{const o=$('nav').classList.toggle('open');$('tg').setAttribute('aria-expanded',o)};
+$('bs').onclick=e=>{study=!study;document.body.classList.toggle('study',study);e.currentTarget.setAttribute('aria-pressed',study);show()};
+$('br').onclick=()=>{seen=new Set([cur]);show()};
+/* deslizar en móvil */
+let sx=0,sy=0;const mn=$('main');
+mn.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+mn.addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+  if(Math.abs(dx)>80&&Math.abs(dy)<50)go(cur+(dx<0?1:-1),true);
+},{passive:true});
+
+/* ===== ONDAS DORADAS (canvas) ===== */
+const cv=$('waves'),cx=cv.getContext('2d');
+let W,H,dpr,T=0,mx=-999,tx=-999,boost=0,lastY=0,ripples=[],gStroke,running=false;
+let wavesOn=!reduce&&store.get('cpc-ondas')!=='off';
+const L=[
+ {y:.64,a:20,k:.0075,s:-.5,p:3,w:.9,o:.25,f:0},
+ {y:.72,a:34,k:.006, s:.6, p:0,w:1.6,o:.55,f:1},
+ {y:.78,a:28,k:.009, s:-.8,p:2,w:1.2,o:.40,f:0},
+ {y:.84,a:40,k:.0045,s:.45,p:4,w:2,  o:.50,f:1},
+ {y:.90,a:22,k:.012, s:1,  p:1,w:1,  o:.30,f:0},
+ {y:.95,a:16,k:.015, s:-1.2,p:5,w:.8,o:.22,f:0}
+];
+function resize(){
+  dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+  cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  gStroke=cx.createLinearGradient(0,0,W,0);
+  [[0,'rgba(233,196,106,0)'],[.15,'rgba(233,196,106,.9)'],[.5,'rgba(255,241,193,1)'],[.85,'rgba(233,196,106,.9)'],[1,'rgba(233,196,106,0)']]
+    .forEach(s=>gStroke.addColorStop(s[0],s[1]));
+  if(!running)draw();
+}
+function yAt(x,l){
+  let y=H*l.y+Math.sin(x*l.k+T*l.s+l.p)*l.a*(1+boost*1.3)+Math.sin(x*l.k*2.1-T*l.s*.7)*l.a*.3;
+  if(mx>-900){const d=x-mx;y-=Math.exp(-d*d/(2*140*140))*34}
+  for(const r of ripples){const dd=Math.abs(x-r.x)-r.r;y+=Math.sin(dd*.08)*Math.exp(-dd*dd/7200)*r.a*32}
+  return y;
+}
+function draw(){
+  cx.clearRect(0,0,W,H);
+  L.forEach(l=>{
+    cx.beginPath();
+    for(let x=0;x<=W+8;x+=8){const y=yAt(x,l);x?cx.lineTo(x,y):cx.moveTo(x,y)}
+    if(l.f){
+      cx.save();cx.lineTo(W+8,H);cx.lineTo(0,H);cx.closePath();
+      const g=cx.createLinearGradient(0,H*l.y-40,0,H);
+      g.addColorStop(0,'rgba(233,196,106,.07)');g.addColorStop(1,'rgba(233,196,106,0)');
+      cx.fillStyle=g;cx.fill();cx.restore();
+      cx.beginPath();for(let x=0;x<=W+8;x+=8){const y=yAt(x,l);x?cx.lineTo(x,y):cx.moveTo(x,y)}
+    }
+    cx.strokeStyle=gStroke;cx.lineJoin='round';
+    cx.globalAlpha=l.o*.22;cx.lineWidth=l.w*6;cx.stroke();  /* resplandor */
+    cx.globalAlpha=l.o;cx.lineWidth=l.w;cx.stroke();         /* hilo dorado */
+  });
+  cx.globalAlpha=1;
+  ripples.forEach(r=>{
+    cx.beginPath();cx.arc(r.x,r.y,r.r,0,7);
+    cx.strokeStyle='rgba(255,241,193,'+(r.a*.45)+')';cx.lineWidth=1.2;cx.stroke();
+  });
+}
+function frame(){
+  if(!wavesOn){running=false;return}
+  T+=.016;boost*=.95;
+  mx=tx<-900?tx:mx+(tx-mx)*.08;
+  ripples.forEach(r=>{r.r+=6;r.a*=.972});ripples=ripples.filter(r=>r.a>.03);
+  draw();requestAnimationFrame(frame);
+}
+function startWaves(){if(wavesOn&&!running){running=true;requestAnimationFrame(frame)}}
+function setWaves(on){
+  wavesOn=on;$('bw').setAttribute('aria-pressed',on);store.set('cpc-ondas',on?'on':'off');
+  cv.style.opacity=on?1:.55;if(on)startWaves();else draw();
+}
+$('bw').onclick=()=>setWaves(!wavesOn);
+addEventListener('resize',resize);
+addEventListener('pointermove',e=>{
+  tx=e.clientX;
+  $('cur').style.transform='translate('+e.clientX+'px,'+e.clientY+'px)';
+},{passive:true});
+document.addEventListener('pointerleave',()=>{tx=-999});
+addEventListener('pointerdown',e=>{if(wavesOn)ripples.push({x:e.clientX,y:e.clientY,r:0,a:1})});
+addEventListener('scroll',()=>{boost=Math.min(1,boost+Math.abs(scrollY-lastY)/250);lastY=scrollY},{passive:true});
+
+/* ===== INICIO ===== */
+cur=hs();show();resize();
+$('bw').setAttribute('aria-pressed',wavesOn);
+if(wavesOn)startWaves();else draw();
+</script>
+</body>
+</html>
